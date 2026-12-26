@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SAP Takip</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f3f7fb">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="SAP">
+<style>
+*{box-sizing:border-box;min-width:0}html{color-scheme:light}body{margin:0;background:#c8d8e7;overflow-x:clip}h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.mut{color:#42586e}.sat{display:flex;flex-wrap:wrap;gap:8px;align-items:center}label{display:grid}summary{cursor:pointer;display:flex;align-items:center;font-weight:700;min-height:30px}
+.iyi,.uyari{padding:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#sap{color-scheme:light;padding:12px;font:14px/1.35 Arial,"Liberation Sans",sans-serif;color:#16293d}
+.gui{border:1px solid #7f98b1;background:#e4ecf4;min-height:calc(100vh - 24px);display:flex;flex-direction:column}
+#sap button,#sap input,#sap select{font:inherit;color:#16293d;border-radius:2px;min-height:30px}
+#sap button{border:1px solid #8ba3bb;background:linear-gradient(#fbfdff,#cfdeec);font-weight:400;padding:0 10px}#sap button:hover:not(:disabled){background:linear-gradient(#fffdf2,#ffe39a)}#sap button[aria-pressed=true]{background:#ffe08a}
+#sap input,#sap select{border:1px solid #8ba3bb;background:#fff;padding:0 6px}#sap input:read-only,#sap select:disabled{background:#e4ecf4;border-color:#b9c9d9}#sap input:focus{background:#fff6cf}#sap :focus-visible{outline:2px solid #c56a00;outline-offset:0}
+#sap input[type=checkbox]{min-height:0}#sap label{gap:3px}#sap .mut{color:#42586e}#sap h2{font-size:17px}#sap h3{font-size:14px}#sap .iyi{background:#d9ead3}#sap .uyari{background:#fde3c8}#sap .iyi,#sap .uyari{border-radius:0;border:1px solid #9fb3c7}
+.gmenu{display:flex;flex-wrap:wrap;background:#f3f7fb;border-bottom:1px solid #b4c6d8;padding:0 6px}.gmenu details{position:relative}#sap .gmenu summary{min-height:30px;padding:0 10px;font-weight:400;list-style:none}.gmenu summary::-webkit-details-marker{display:none}.gmenu details[open] summary{background:#cfdeec}
+.gmenu div{position:absolute;z-index:8;left:0;top:100%;width:250px;background:#fff;border:1px solid #7f98b1;box-shadow:2px 3px 8px #0003;display:grid}#sap .gmenu div button{border:0;background:#fff;text-align:left}#sap .gmenu div button:hover{background:#ffe39a}
+.gstd,.garac{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:5px 8px;border-bottom:1px solid #b4c6d8}.gstd{background:linear-gradient(#edf3f9,#c8d8e7)}.garac{background:#dbe6f0;min-height:41px}
+#sap #tkod{width:150px;text-transform:uppercase}.gstd svg{width:17px;height:17px;display:block}#sap .gstd button{padding:0 7px}.gay{width:1px;height:22px;background:#8ba3bb;margin:0 3px}
+#gbas{padding:9px 12px;background:linear-gradient(#f4f8fc,#dbe6f0);border-bottom:1px solid #b4c6d8;font-style:italic;color:#17365a}
+.gic{flex:1;padding:12px;display:grid;gap:12px;align-content:start}#gbaslangic{display:grid;grid-template-columns:330px minmax(0,1fr);gap:12px;align-items:start}#agac{display:grid;gap:12px}
+.gk{background:#f7fafd;border:1px solid #9fb3c7;padding:10px;display:grid;gap:10px}.gk>h3{margin:-10px -10px 0;padding:6px 10px;background:#c8d8e7;border-bottom:1px solid #9fb3c7}
+.gag,.gag ul{list-style:none;margin:0;padding:0}.gag ul{padding-left:20px;border-left:1px dotted #7f98b1;margin-left:9px}#sap .gag button{border:0;background:none;width:100%;text-align:left;padding:4px 6px}#sap .gag button:hover{background:#ffe39a}.gag b{padding:6px 4px;display:block}
+#birak{border:1px dashed #5f7d9b;background:#fff;padding:12px;display:grid;gap:6px;justify-items:start}#birak.uz{background:#ffe39a}
+.gform{display:grid;grid-template-columns:150px minmax(0,220px);gap:6px 10px;align-items:center;max-width:460px}.gform label,.gbsl label{display:contents}.gbsl{display:grid;grid-template-columns:110px minmax(0,210px) 110px minmax(0,1fr);gap:6px 10px;align-items:center}
+.gsek{display:flex;gap:2px;border-bottom:1px solid #7f98b1}#sap .gsek button{border-bottom:0;border-radius:4px 4px 0 0;background:#c8d8e7}#sap .gsek button[aria-selected=true]{background:#f7fafd;font-weight:700;position:relative;top:1px}
+.scroll{overflow-x:auto}.kal{border-collapse:collapse;width:100%;min-width:760px;background:#fff;table-layout:fixed}.kal th{background:linear-gradient(#e6eef6,#c8d8e7);border:1px solid #9fb3c7;padding:6px;text-align:left;font-weight:700}.kal td{border:1px solid #c3d1df;padding:0;height:30px}.kal td.y{padding:4px 6px;overflow-wrap:anywhere}
+#sap .kal input{border:0;border-radius:0;width:100%;background:transparent}#sap .kal input:focus{background:#fff6cf}#sap .kal tr.sc td{background:#ffe9a8}#sap .kal .say{text-align:right}#sap .kal td button{border:0;border-radius:0;width:100%;padding:0;background:#dbe6f0}#sap .kal tr.sc .rs{background:#f2b632}.kal tbody tr[data-a]{cursor:pointer}.kal tbody tr[data-a]:hover td{background:#fff3c9}
+.kart{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #c3d1df;border-top:0;padding:8px 10px}.kartlar .kart:first-child{border-top:1px solid #c3d1df}.kart.sc{background:#ffe9a8}.kart>span:nth-child(2){flex:1;overflow-wrap:anywhere}.kart>span:last-child{white-space:nowrap}#sap .kart input{width:24px;height:24px;flex:none}#sap .kart button{width:34px;min-height:34px;padding:0;flex:none}#kq{width:100%;margin-bottom:8px}.dal{display:flex}#sap .kal .dal button{width:28px;flex:none}.on td{padding:5px 6px}.ust{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.gdurum{display:flex;flex-wrap:wrap;gap:4px 0;background:linear-gradient(#edf3f9,#c8d8e7);border-top:1px solid #7f98b1;min-height:32px;align-items:center;position:sticky;bottom:0}.gdurum>*{padding:5px 12px}.gdurum p{flex:1 1 260px;font-weight:700}.gdurum span{border-left:1px solid #9fb3c7}
+@media(pointer:coarse){#sap button,#sap input,#sap select,#sap .gmenu summary{min-height:44px}#sap input,#sap select{font-size:16px}}
+@media(max-width:1000px){.gui{min-height:100vh}#sap{padding:0}.gui{border-width:1px 0}#gbaslangic{grid-template-columns:minmax(0,1fr)}#gbaslangic>div:last-child{order:-1}.gic{padding:10px}.gbsl{grid-template-columns:110px minmax(0,1fr)}#sap .gstd{flex-wrap:nowrap;gap:4px;padding:5px 6px}#sap .gstd button{width:40px;padding:0;flex:none;display:grid;place-items:center}.gay{display:none}#sap #tkod{width:auto;flex:1}}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}.gdurum{padding-bottom:env(safe-area-inset-bottom)}#bilgi{background:#fff3c4;border-bottom:1px solid #c9a94a;padding:10px 14px;font:15px/1.4 Arial,sans-serif;color:#16293d}#hazir{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:20;padding:20px}#hazir>div{background:#fff;padding:18px;max-width:340px;display:grid;gap:12px;font:16px/1.4 Arial,sans-serif;color:#16293d}#hazir button{min-height:46px;font:inherit;border:1px solid #8ba3bb;background:#e4ecf4;color:#16293d}#hazir button:first-of-type{background:#17365a;color:#fff}
+</style>
+</head>
+<body>
+<div id="bilgi" hidden></div>
+<div id="sap"><div class="gui">
+  <div class="gmenu" id="gmenu">
+    <details name="gm"><summary>Ürün ağacı</summary><div><button data-t="CS01">Oluştur</button><button data-t="CS02">Değiştir</button><button data-t="CS03">Görüntüle</button><button data-i="oku">Excel dosyasından oku</button><button id="agachep">Bütün kayıtları Excel'e al</button></div></details>
+    <details name="gm"><summary>Rezervasyon</summary><div><button data-t="MB21">Oluştur</button><button data-t="MB22">Değiştir</button><button data-t="MB23">Görüntüle</button><button data-t="MB25">Rezervasyon listesi</button></div></details>
+    <details name="gm"><summary>Düzen</summary><div><button data-i="ekle">Yeni kalem</button><button data-i="cikar">Seçili kalemleri sil</button><button data-i="kopya">Ürün ağacını kopyala</button><button data-i="sil">Ürün ağacını sil</button></div></details>
+    <details name="gm"><summary>Git</summary><div><button data-t="SESSION">Başlangıç ekranı</button><button data-t="CS12">Çok seviyeli liste</button><button data-t="ZGITHUB">GitHub dosyaları</button><button data-t="ZYEDEK">Yedek ve silinen kayıtlar</button></div></details>
+  </div>
+  <form class="gstd" id="gstd">
+    <button aria-label="Devam (Enter)" title="Devam (Enter)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4 4 8-10" fill="none" stroke="#1f8a3b" stroke-width="3"/></svg></button>
+    <input id="tkod" list="tkodlar" aria-label="İşlem kodu" placeholder="Kod" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button type="button" data-i="kaydet" aria-label="Kaydet (Ctrl+S)" title="Kaydet (Ctrl+S)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h12l2 2v12H3z" fill="#3a6ea5"/><path d="M6 3h7v5H6zM5 11h10v6H5z" fill="#fff"/></svg></button><i class="gay"></i>
+    <button type="button" data-i="geri" aria-label="Geri (F3)" title="Geri (F3)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#2f8f4a"/><path d="M11 5l-5 5 5 5M6 10h9" fill="none" stroke="#fff" stroke-width="2.2"/></svg></button>
+    <button type="button" data-t="SESSION" aria-label="Çık" title="Çık"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#d9a514"/><path d="M10 15V5M6 9l4-4 4 4" fill="none" stroke="#fff" stroke-width="2.2"/></svg></button>
+    <button type="button" data-i="iptal" aria-label="İptal" title="İptal"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#c2362b"/><path d="M6 6l8 8M14 6l-8 8" stroke="#fff" stroke-width="2.2"/></svg></button><i class="gay"></i>
+    <button type="button" data-i="bul" aria-label="Bul" title="Bul"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="#17365a" stroke-width="2.4"/><path d="M12 12l6 6" stroke="#17365a" stroke-width="2.8"/></svg></button>
+  </form>
+  <h2 id="gbas"></h2><div class="garac" id="garac"></div>
+  <div class="gic">
+    <div id="gbaslangic">
+      <div class="gk"><h3>Menü</h3><ul class="gag"><li><b>Ürün ağacı</b><ul><li><button data-t="CS01">CS01 - Ürün ağacı oluştur</button></li><li><button data-t="CS02">CS02 - Ürün ağacı değiştir</button></li><li><button data-t="CS03">CS03 - Ürün ağacı görüntüle</button></li><li><button data-t="CS12">CS12 - Çok seviyeli liste</button></li></ul></li><li><b>Rezervasyon</b><ul><li><button data-t="MB21">MB21 - Rezervasyon oluştur</button></li><li><button data-t="MB22">MB22 - Rezervasyon değiştir</button></li><li><button data-t="MB23">MB23 - Rezervasyon görüntüle</button></li><li><button data-t="MB25">MB25 - Rezervasyon listesi</button></li></ul></li><li><b>Kayıtlar</b><ul><li><button data-t="ZEXCEL">ZEXCEL - Excel dosyasından oku</button></li><li><button data-t="ZGITHUB">ZGITHUB - GitHub dosyaları</button></li><li><button data-t="ZYEDEK">ZYEDEK - Yedek ve silinen kayıtlar</button></li></ul></li></ul>
+        <div id="birak"><strong>Excel dosyası oku</strong><span class="mut">Dosyayı buraya da bırakabilirsin: xlsx, xls, csv, txt</span><button id="dosyaac">Dosya seç</button><input id="dosya" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.txt,.tsv" hidden></div></div>
+      <div style="display:grid;gap:12px"><div class="gk"><h3 id="rezsay">Açık rezervasyonlar</h3><button type="button" data-t="MB21" style="font-weight:700">Rezervasyon oluştur</button><div id="rezler" style="display:grid;gap:5px"></div></div>
+      <div class="gk"><h3 id="agacsay">Kayıtlar</h3><input id="agacara" type="search" placeholder="Malzeme no veya tanım ara" aria-label="Kayıtlarda ara"><div class="scroll" id="agaclar"></div></div></div>
+    </div>
+    <section id="agac" aria-label="Ürün ağacı"></section>
+  </div>
+  <div class="gdurum"><p id="gmesaj" role="status"></p><span id="agacyer"></span><span id="gkod"></span></div>
+</div></div>
+<input id="yedekdosya" type="file" accept=".json,application/json" hidden><datalist id="mzler"></datalist><datalist id="rezno"></datalist><datalist id="yerler"></datalist><datalist id="tkodlar"><option value="CS01">Ürün ağacı oluştur</option><option value="CS02">Ürün ağacı değiştir</option><option value="CS03">Ürün ağacı görüntüle</option><option value="CS12">Çok seviyeli liste</option><option value="MB21">Rezervasyon oluştur</option><option value="MB22">Rezervasyon değiştir</option><option value="MB23">Rezervasyon görüntüle</option><option value="MB25">Rezervasyon listesi</option><option value="ZEXCEL">Excel oku</option><option value="ZGITHUB">GitHub dosyaları</option><option value="ZYEDEK">Yedek ve silinenler</option></datalist><datalist id="malzler"></datalist><datalist id="mzler"></datalist><datalist id="rezno"></datalist><datalist id="yerler"></datalist><input id="yedekdosya" type="file" accept=".json,application/json" hidden>
+<script src="kopru.js"></script>
+<script src="sap.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+// küçük tercihler bu cihazda durur; ilk açılışta eski programdan alınır
+const AYAR = 'sap-takip-1'; let S = {}, xl = null; try { S = JSON.parse(localStorage.getItem(AYAR)); if (!S) { const e = JSON.parse(localStorage.getItem('pano-tasarim-1')) || {}; S = { rezKisi: e.rezKisi, rezYer: e.rezYer, rezAldim: e.rezAldim }; } } catch (e) { S = {}; }
+const kaydet = () => { try { localStorage.setItem(AYAR, JSON.stringify(S)); } catch (e) {} };
+const tr = (n, k = 0) => n.toLocaleString('tr-TR', { minimumFractionDigits: k, maximumFractionDigits: k }), soyle = (t) => { $('gmesaj').textContent = t; };
+const yukle = (u) => new Promise((r, x) => { const s = document.createElement('script'); s.src = u; s.onload = r; s.onerror = () => x(new Error('yüklenemedi')); document.head.append(s); });
+const exceljs = async () => { if (!self.ExcelJS) await yukle('exceljs.min.js'); return new ExcelJS.Workbook(); };
+function sayfaYap(wb, ad, bas, en, sat, sayi) {
+  const ince = { style: 'thin', color: { argb: 'FFBFBAB2' } }, kenar = { top: ince, left: ince, bottom: ince, right: ince };
+  const w = wb.addWorksheet(ad, { views: [{ state: 'frozen', ySplit: 1 }], pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '1:1' } }); w.columns = bas.map((h, i) => ({ header: h, width: en[i] })); sat.forEach((r) => w.addRow(r));
+  w.eachRow((r, n) => r.eachCell({ includeEmpty: true }, (c, k) => { if (k > bas.length) return; c.border = kenar; c.alignment = { vertical: 'middle', wrapText: true, horizontal: sayi.includes(k) ? 'right' : 'left' }; c.font = { name: 'Calibri', size: 11, bold: n === 1, color: { argb: n === 1 ? 'FFFFFFFF' : 'FF14120F' } }; if (n === 1) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF14120F' } }; })); return w;
+}
+const XTIP = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+async function indir(yap, ad) {
+  if (!xl) { soyle('Bu görünümde dosya indirilemiyor. Programı tarayıcıda açıp dene.'); return; } soyle('Excel hazırlanıyor.');
+  try { const b = await yap(); await xl.save({ filename: ad, data: new Blob([b], { type: XTIP }) }); soyle('Excel dosyası indirildi.'); }
+  catch (e) { soyle(e && e.code === 'declined' ? 'İndirme iptal edildi.' : 'Excel indirilemedi. Bağlantını kontrol edip tekrar dene.'); }
+}
+
+/* ---------- SAP ürün ağaçları ---------- */
+// Bütün kayıtların bir kopyası bu cihazda, bir kopyası hesaptaki veri tabanında durur; birinde eksik olan diğerinden tamamlanır.
+// Kayıt: agac/<id> özet bilgiler, parca/<id>_<n> en çok 700 kalem. db yoksa bu tarayıcıda durur.
+const YER = 'pano-sap-1', PARCA = 700; let A = {}, acik = '', db = null, hazir = false, oku = null, gor = 150, kapaliDal = new Set(), silOnay = false, E = { t: 'SESSION', f: '' }, sek = 'mal', secK = new Set(), ihtiyac = 1, bulS = ''; const bekle = {}, zincir = {};
+const yerelYaz = () => { try { localStorage.setItem(YER, JSON.stringify(Object.values(A).filter((a) => a.kalem))); } catch (e) { if (!db) soyle('Cihaz hafızası dolu, kayıt saklanamadı.'); } };
+const AL = () => Object.values(A).filter((a) => !a.cop);
+const yeniId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const zaman = (t) => new Date(t).toLocaleDateString('tr-TR');
+const temizK = (c) => Object.fromEntries(Object.entries(c).filter(([k, v]) => k !== 'sup' && v !== undefined));
+async function dbYaz(a) {
+  const P = []; for (let i = 0; i < a.kalem.length || !i; i += PARCA) P.push(a.kalem.slice(i, i + PARCA).map(temizK)); const eski = a.parca || 0;
+  for (let i = 0; i < P.length; i++) await db.doc('parca/' + a.id + '_' + i).set({ k: P[i] });
+  await db.doc('agac/' + a.id).set({ no: a.no, ad: a.ad, uy: a.uy, kul: a.kul, kaynak: a.kaynak, tarih: a.tarih, carp: !!a.carp, sayi: a.kalem.length, parca: P.length, cop: a.cop || 0 });
+  for (let i = P.length; i < eski; i++) await db.doc('parca/' + a.id + '_' + i).delete(); a.parca = P.length;
+}
+function kaydetA(a, hemen) {
+  a.tarih = Date.now(); a.yerel = true; yerelYaz(); $('agacyer').textContent = db ? 'Kaydediliyor.' : yerMetni(); clearTimeout(bekle[a.id]);
+  if (db && hazir) bekle[a.id] = setTimeout(() => { delete bekle[a.id]; const t = a.tarih; zincir[a.id] = (zincir[a.id] || Promise.resolve()).then(() => A[a.id] && dbYaz(a)).then(() => { if (a.tarih === t) { a.yerel = false; yerelYaz(); } $('agacyer').textContent = yerMetni(); }).catch((e) => { $('agacyer').textContent = 'Cihaz hafızasına yazılamadı. Hemen yedek al.'; }); }, hemen ? 0 : 900);
+}
+const yerMetni = () => db && hazir ? (Object.values(A).some((a) => a.yerel) ? 'Kaydediliyor.' : 'Kayıtlar bu cihazda saklanıyor.') : 'Kayıtlar bu cihazda saklanıyor.';
+let kopya = false; async function kopyala() { if (kopya) return; kopya = true; for (const a of Object.values(A)) if (!a.kalem) try { await kalemYukle(a); } catch (e) {} kopya = false; yerelYaz(); }
+async function kalemYukle(a) {
+  if (a.kalem) return a.kalem; const L = []; for (let i = 0; i < (a.parca || 0); i++) { const s = await db.doc('parca/' + a.id + '_' + i).get(); if (!s.exists) throw new Error('eksik parça'); L.push(...s.data().k.map((c) => ({ ...c }))); }
+  a.kalem = a.kalem || L; return a.kalem;
+}
+function sapBasla() {
+  rezBasla();
+  try { for (const a of JSON.parse(localStorage.getItem(YER)) || []) if (a && a.id && Array.isArray(a.kalem)) A[a.id] = a; } catch (e) {}
+  agacListe(); agacCiz();
+  if (self.claude && claude.use) claude.use('db').then((d) => {
+    if (!d) return; db = d; rezDb(); $('agacyer').textContent = 'Kayıtlar okunuyor.'; const s = setTimeout(() => { if (!hazir) $('agacyer').textContent = 'Kayıtlara şu an ulaşılamıyor, bağlantı bekleniyor.'; }, 10000);
+    db.collection('agac').onSnapshot((q) => {
+      const var1 = new Set(); q.docs.forEach((x) => { const v = x.data(), e = A[x.id]; var1.add(x.id); if (e && (e.yerel || bekle[x.id])) return; if (e && e.tarih === v.tarih) { Object.assign(e, { sayi: v.sayi, parca: v.parca }); return; } A[x.id] = { ...v, id: x.id, kalem: null }; });
+      if (!q.metadata.fromCache) { clearTimeout(s); const ilk = !hazir; hazir = true; Object.values(A).forEach((a) => { if (!var1.has(a.id) && !a.yerel && !a.kalem) { delete A[a.id]; if (acik === a.id) acik = ''; } else if ((ilk && a.yerel) || (!var1.has(a.id) && !a.yerel)) { const t = a.tarih; kaydetA(a); a.tarih = t; } }); $('agacyer').textContent = yerMetni(); kopyala(); }
+      agacListe(); if (!oku && !rezMi() && E.t !== 'ZYEDEK' && E.t !== 'ZGITHUB' && !(A[acik] && A[acik].kalem)) agacCiz();
+    }, () => { clearTimeout(s); db = null; hazir = false; $('agacyer').textContent = 'Kayıtlara ulaşılamadı. Yeni kayıtlar bu cihazda duruyor.'; });
+  });
+}
+function agacListe() {
+  const q = sade($('agacara').value.trim()), T = AL(), L = T.filter((a) => !q || sade(a.no + ' ' + a.ad).includes(q)).sort((a, b) => b.tarih - a.tarih);
+  $('agacsay').textContent = T.length ? 'Kayıtlı ürün ağaçları (' + T.length + ')' : 'Kayıtlı ürün ağacı yok'; $('agachep').disabled = !T.length; if (!db) $('agacyer').textContent = yerMetni();
+  $('malzler').innerHTML = [...new Set(T.map((a) => a.no).filter(Boolean))].map((n) => `<option value="${esc(n)}"></option>`).join('');
+  $('agaclar').innerHTML = L.length && dar.matches ? L.map((a) => `<button type="button" class="agac" data-a="${a.id}" style="display:block;width:100%;text-align:left;padding:8px;margin-bottom:5px"><strong>${esc(a.no || 'Numara yok')}</strong><br>${esc(a.ad)}<br><span class="mut">${a.kalem ? a.kalem.length : a.sayi} kalem, ${zaman(a.tarih)}</span></button>`).join('') : L.length ? `<table class="kal" style="min-width:560px"><thead><tr><th style="width:150px">Malzeme</th><th>Tanım</th><th style="width:60px">ÜY</th><th style="width:70px">Kalem</th><th style="width:96px">Değişiklik</th></tr></thead><tbody>${L.map((a) => `<tr data-a="${a.id}"${a.id === acik ? ' class="sc"' : ''}><td><button class="agac" data-a="${a.id}" style="text-align:left;padding:0 6px;background:none;text-decoration:underline">${esc(a.no || 'Numara yok')}</button></td><td class="y">${esc(a.ad)}</td><td class="y">${esc(a.uy)}</td><td class="y say">${a.kalem ? a.kalem.length : a.sayi}</td><td class="y">${zaman(a.tarih)}</td></tr>`).join('')}</tbody></table>` : T.length ? '<p>Aramaya uyan kayıt yok.</p>' : '<p>Excel dosyası oku veya CS01 ile yeni ürün ağacı oluştur.</p>';
+}
+const ekle = (o) => { const a = { id: yeniId(), no: '', ad: '', uy: '', kul: '1', kaynak: '', carp: false, kalem: [], ...o }; A[a.id] = a; kaydetA(a, true); return a; };
+const ac = (id, t) => { acik = id; E = { t: t || (E.t === 'CS03' || E.t === 'CS12' ? E.t : 'CS02'), f: 'detay' }; oku = null; gor = 150; kapaliDal = new Set(); secK = new Set(); silOnay = false; agacListe(); agacCiz(); scrollTo(0, 0); };
+const ISLEM = { SESSION: 'Başlangıç ekranı', MB21: 'Rezervasyon oluştur', MB22: 'Rezervasyon değiştir', MB23: 'Rezervasyon görüntüle', MB25: 'Rezervasyon listesi', ZGITHUB: 'GitHub dosyaları', ZYEDEK: 'Yedek ve silinen kayıtlar', CS01: 'Ürün ağacı oluştur', CS02: 'Ürün ağacı değiştir', CS03: 'Ürün ağacı görüntüle', CS12: 'Çok seviyeli ürün ağacı listesi' };
+function islem(k) {
+  k = k.trim().toUpperCase().replace('İ', 'I').replace(/^\/[NO]/, '').trim(); $('tkod').value = ''; document.querySelectorAll('#gmenu details').forEach((d) => { d.open = false; });
+  if (!k) k = 'SESSION'; if (k === 'ZEXCEL') { $('dosya').click(); return; }
+  if (!ISLEM[k]) { soyle(k + ' işlemi burada yok. CS01, CS02, CS03, CS12, MB21, MB22, MB23, MB25, ZEXCEL, ZGITHUB veya ZYEDEK yaz.'); $('tkod').focus(); return; }
+  oku = null; silOnay = false; E = { t: k, f: k === 'SESSION' ? '' : k === 'MB25' || k === 'ZYEDEK' || k === 'ZGITHUB' ? 'liste' : 'giris' }; if (k === 'SESSION') rezOzet(); soyle(''); agacListe(); agacCiz(); if ($('g-no')) $('g-no').focus(); scrollTo(0, 0);
+}
+function giris() {
+  const no = $('g-no').value.trim(), uy = $('g-uy').value.trim(), kul = $('g-kul').value.trim(); if (!no) { soyle('Malzeme numarasını gir.'); $('g-no').focus(); return; }
+  const L = AL().filter((a) => alnum(a.no) === alnum(no) && (!uy || a.uy === uy)).sort((a, b) => b.tarih - a.tarih);
+  if (E.t === 'CS01') { if (L.length && !E.zorla) { E.zorla = 1; soyle(no + ' için kayıt zaten var. Yeni alternatif açmak için tekrar Enter\'a bas.'); return; } ac(ekle({ no, uy, kul: kul || '1', ad: $('g-ad').value.trim() }).id, 'CS02'); soyle('Yeni ürün ağacı açıldı. Kalemleri tabloya yaz.'); return; }
+  if (!L.length) { soyle(no + ' malzemesi için ürün ağacı bulunamadı.'); return; } if (E.t === 'CS12') ihtiyac = Math.max(0.001, sayiOku($('g-mik').value, $('g-mik').value.includes(',') ? ',' : '.') || 1); const n = L.length; ac(L[0].id, E.t); soyle(n > 1 ? n + ' alternatif var, en son değişen açıldı. Diğerleri başlangıç ekranında.' : '');
+}
+const dugme = (i, ad, x = '') => `<button type="button" data-i="${i}"${x}>${ad}</button>`;
+function cerceve(a) {
+  const det = E.f === 'detay' && a, bas = $('gbaslangic').hidden = !!(oku || E.t !== 'SESSION'); $('agac').hidden = !bas; $('gkod').textContent = oku ? 'ZEXCEL' : E.t;
+  $('gbas').textContent = oku ? 'Excel dosyasından ürün ağacı oku' : ISLEM[E.t] + (E.f === 'giris' ? ': başlangıç ekranı' : det ? E.t === 'CS12' ? '' : ': genel kalem özeti' : '');
+  const yaz = E.t === 'CS02'; $('garac').innerHTML = oku ? dugme('iptal', 'Vazgeç') : E.t === 'SESSION' ? dugme('oku', 'Excel dosyasından oku') : E.f === 'giris' ? dugme('devam', 'Devam') : !det ? '' :
+    (E.t === 'CS12' ? '' : dugme('gd', yaz ? 'Görüntüle' : 'Değiştir')) + (yaz ? dugme('ekle', 'Yeni kalem') + dugme('cikar', 'Seçili kalemleri sil', secK.size ? '' : ' disabled') : '') + (E.t === 'CS12' ? dugme('cs02', 'Değiştir') : dugme('cs12', 'Çok seviyeli liste')) + dugme('rezyap', 'Rezervasyon yap', a.sayi || (a.kalem || []).length ? '' : ' disabled') + dugme('xls', 'Excel indir') + (silOnay ? dugme('sil', 'Evet, ürün ağacını sil') + dugme('vazgec', 'Vazgeç') : '');
+}
+
+function agacCiz() {
+  if (E.t === 'ZYEDEK' && !oku) { yedekCiz(); return; }
+  if (E.t === 'ZGITHUB' && !oku) { ghCiz(); return; }
+  if (rezMi() && !oku) { rezCiz(); return; }
+  const el = $('agac'), a = A[acik]; if (E.f === 'detay' && !a) E = { t: 'SESSION', f: '' }; cerceve(a); if (oku) return okuCiz(); if (E.t === 'SESSION') { el.innerHTML = ''; return; }
+  if (E.f === 'giris') { const v = a || {}, yeni = E.t === 'CS01'; el.innerHTML = `<div class="gk"><form class="gform" id="gform"><label><span>Malzeme</span><input id="g-no" list="malzler" autocomplete="off" value="${yeni ? '' : esc(v.no || '')}"></label>${yeni ? '<label><span>Tanım</span><input id="g-ad"></label>' : ''}<label><span>Üretim yeri</span><input id="g-uy" value="${esc(v.uy || '')}"></label><label><span>Kullanım</span><input id="g-kul" value="${esc(v.kul || '1')}"></label>${E.t === 'CS12' ? `<label><span>Gereken miktar</span><input id="g-mik" inputmode="decimal" value="${tr(ihtiyac, 3).replace(/,?0+$/, '')}"></label>` : ''}<button hidden>Devam</button></form></div>`; $('gform').onsubmit = (e) => { e.preventDefault(); giris(); }; return; }
+  if (!a.kalem) { el.innerHTML = '<p>Kalemler okunuyor.</p>'; kalemYukle(a).then(() => { if (acik === a.id) agacCiz(); }).catch(() => { el.innerHTML = '<p>Kalemler okunamadı. Bağlantını kontrol edip kaydı tekrar aç.</p>'; }); return; }
+  const K = a.kalem, G = [], yaz = E.t === 'CS02', ro = yaz ? '' : ' readonly', mik = (m) => tr(m, 3).replace(/,?0+$/, ''); let ks = 0; K.forEach((c, i) => { if (ks && c.s > ks) return; ks = 0; G.push(i); if (kapaliDal.has(i)) ks = c.s; });
+  const bsl = `<div class="gk gbsl"><label><span>Malzeme</span><input data-b="no" value="${esc(a.no)}"${ro}></label><label><span>Tanım</span><input data-b="ad" value="${esc(a.ad)}"${ro}></label><label><span>Üretim yeri</span><input data-b="uy" value="${esc(a.uy)}"${ro}></label><label><span>Kullanım</span><input data-b="kul" value="${esc(a.kul)}"${ro}></label></div>`;
+  const kart = (L) => `<div class="kartlar">${L.map(({ c, i, m }) => `<div data-n="${i}" class="kart${secK.has(i) ? ' sc' : ''}" style="margin-left:${Math.min(5, c.s - 1) * 14}px">${altVar(K, i) ? dugme('dal', kapaliDal.has(i) ? '+' : '−', ` aria-expanded="${!kapaliDal.has(i)}" aria-label="Alt kalemler"`) : `<input type="checkbox" data-i="sec" aria-label="Kalemi seç"${secK.has(i) ? ' checked' : ''}>`}<span><strong>${esc(c.a || c.n)}</strong>${c.a && c.n ? `<br><span class="mut">${esc(c.n)}</span>` : ''}</span><span>${mik(m)} ${esc(c.b)}</span></div>`).join('')}</div>`;
+  const kisa = `<div class="gk"><strong>${esc(a.no || 'Numara yok')}</strong><span>${esc([a.ad, a.uy && 'Üretim yeri ' + a.uy].filter(Boolean).join(', '))}</span></div>`;
+  if (E.t === 'CS03' && dar.matches) { el.innerHTML = kisa + (K.length ? `<input id="kq" type="search" placeholder="Kod veya tanım ara" aria-label="Kalemlerde ara"><div id="kl">${kart(G.slice(0, gor).map((i) => ({ c: K[i], i, m: K[i].m })))}</div>${G.length > gor ? dugme('devam', tr(G.length - gor) + ' kalem daha göster') : ''}<p class="mut">Kalem seçip Rezervasyon yap düğmesine basabilirsin.</p>` : '<p>Bu ürün ağacında kalem yok. Değiştir düğmesiyle ekle.</p>'); if ($('kq')) $('kq').oninput = (e) => { const q = sade(e.target.value.trim()); $('kl').innerHTML = kart((q ? K.map((c, i) => i).filter((i) => sade(K[i].n + ' ' + K[i].a + ' ' + (K[i].k || '')).includes(q)) : G).slice(0, 150).map((i) => ({ c: K[i], i, m: K[i].m }))); }; return; }
+  if (E.t === 'CS12') {
+    const y = []; let L = K.map((c, i) => { y.length = Math.max(0, c.s - 1); const u = a.carp ? y.reduce((p, q) => p * (q || 1), 1) : 1; y[c.s - 1] = c.m; return { c, i, m: c.m * u * ihtiyac }; }); L = L.filter((x) => G.includes(x.i));
+    el.innerHTML = (dar.matches ? kisa : bsl) + `<div class="sat"><span>Gereken miktar: <strong>${mik(ihtiyac)}</strong></span><label style="display:flex;gap:8px;align-items:center;min-height:30px"><input id="carp12" type="checkbox" style="width:20px;height:20px"${a.carp ? ' checked' : ''}><span>Alt kalemi üst kalemin miktarıyla çarp</span></label></div>` + (dar.matches ? kart(L.slice(0, gor)) : `<div class="scroll"><table class="kal"><thead><tr><th style="width:100px">Seviye</th><th style="width:64px">Kalem</th><th style="width:140px">Nesne</th><th>Tanım</th><th style="width:110px">Miktar</th><th style="width:60px">ÖB</th><th style="width:50px">KTi</th></tr></thead><tbody>${L.slice(0, gor).map(({ c, i, m }) => `<tr data-n="${i}"><td><div class="dal"><span style="padding:6px;flex:1">${'.'.repeat(Math.min(12, c.s))}${c.s}</span>${altVar(K, i) ? dugme('dal', kapaliDal.has(i) ? '+' : '−', ` aria-expanded="${!kapaliDal.has(i)}" aria-label="Alt kalemler"`) : ''}</div></td><td class="y">${esc(c.p)}</td><td class="y">${esc(c.n)}</td><td class="y">${esc(c.a)}</td><td class="y say">${mik(m)}</td><td class="y">${esc(c.b)}</td><td class="y">${esc(c.t)}</td></tr>`).join('')}</tbody></table></div>`) + (L.length > gor ? dugme('devam', tr(L.length - gor) + ' kalem daha göster') : '');
+    $('carp12').onchange = (e) => { a.carp = e.target.checked; kaydetA(a); agacCiz(); }; return;
+  }
+  const g = (c, k, x, ek = '') => `<input data-k="${k}" value="${esc(c[k] ?? '')}" aria-label="${x}"${ek}${ro}>`, mal = sek === 'mal';
+  const satir = (c, i, bos) => { const al = !bos && altVar(K, i); return `<tr data-n="${i}"${secK.has(i) ? ' class="sc"' : ''}><td>${bos ? '' : `<button type="button" class="rs" data-i="sec" aria-pressed="${secK.has(i)}" aria-label="Kalemi seç">&nbsp;</button>`}</td><td>${g(c, 'p', 'Kalem no')}</td>` + (mal ? `<td>${g(c, 't', 'Kalem tipi')}</td><td>${g(c, 'n', 'Bileşen')}</td><td>${g(c, 'a', 'Bileşen tanımı')}</td><td><input class="say" data-k="m" inputmode="decimal" value="${bos ? '' : mik(c.m)}" aria-label="Miktar"${ro}></td><td>${g(c, 'b', 'Ölçü birimi')}</td><td><div class="dal"><input data-k="s" inputmode="numeric" value="${bos ? '' : c.s}" aria-label="Seviye"${ro}>${al ? dugme('dal', kapaliDal.has(i) ? '+' : '−', ` aria-expanded="${!kapaliDal.has(i)}" aria-label="Alt kalemler"`) : ''}</div></td>`
+    : `<td>${g(c, 'n', 'Bileşen')}</td><td>${g(c, 'a', 'Bileşen tanımı')}</td><td>${g(c, 'mk', 'Marka')}</td><td>${g(c, 'k', 'Sipariş kodu')}</td>`) + '</tr>'; };
+  el.innerHTML = bsl + (a.kaynak ? `<p class="mut">Kaynak: ${esc(a.kaynak)}</p>` : '') + `<div><div class="gsek" role="tablist"><button type="button" role="tab" data-i="sekmal" aria-selected="${mal}">Malzeme</button><button type="button" role="tab" data-i="sekkat" aria-selected="${!mal}">Üretici</button></div><div class="scroll"><table class="kal"><thead><tr><th style="width:30px"></th><th style="width:62px">Kalem</th>${mal ? '<th style="width:44px">KTi</th><th style="width:150px">Bileşen</th><th>Bileşen tanımı</th><th style="width:100px">Miktar</th><th style="width:60px">ÖB</th><th style="width:78px">Seviye</th>' : '<th style="width:120px">Bileşen</th><th>Bileşen tanımı</th><th style="width:180px">Marka</th><th style="width:220px">Sipariş kodu</th>'}</tr></thead><tbody>${G.slice(0, gor).map((i) => satir(K[i], i)).join('')}${yaz && G.length <= gor ? Array.from({ length: 6 }, (_, j) => satir({}, K.length + j, true)).join('') : ''}</tbody></table></div></div>${G.length > gor ? dugme('devam', tr(G.length - gor) + ' kalem daha göster') : ''}<p class="mut">Kalem sayısı: ${tr(K.length)}</p>`;
+}
+$('agac').addEventListener('change', (e) => {
+  const t = e.target, a = A[acik]; if (oku || !a || rezMi()) return; if (t.dataset.b) { a[t.dataset.b] = t.value.trim(); kaydetA(a); agacListe(); return; }
+  const k = t.dataset.k, tr1 = t.closest('tr'); if (!k || !tr1) return; const v = t.value.trim(), n0 = +tr1.dataset.n, yeniK = n0 >= a.kalem.length; if (yeniK) { if (!v) return; const o = a.kalem.at(-1); a.kalem.push({ s: o ? o.s : 1, p: String((parseInt(o && o.p) || 0) + 10).padStart(4, '0'), t: 'L', n: '', a: '', m: 1, b: 'ADT' }); gor = Math.max(gor, a.kalem.length); } const c = a.kalem[Math.min(n0, a.kalem.length - 1)];
+  if (k === 's') { c.s = Math.max(1, Math.min(20, Math.round(+v) || 1)); kapaliDal = new Set(); } else if (k === 'm') { const m = sayiOku(v, v.includes(',') ? ',' : '.'); if (!isNaN(m)) c.m = m; else soyle('Miktar sayı olmalı.'); }
+  else c[k] = v;
+  kaydetA(a); if (yeniK || k === 's' || k === 'm' || k === 'n' || k === 'a') { const y = scrollY, sx = $('agac').querySelector('.scroll').scrollLeft; setTimeout(() => { const f = document.activeElement, n = f.closest && f.closest('tr')?.dataset.n, q = f.dataset && f.dataset.k; agacCiz(); $('agac').querySelector('.scroll').scrollLeft = sx; if (n && q) $('agac').querySelector(`tr[data-n="${n}"] [data-k="${q}"]`)?.focus({ preventScroll: true }); scrollTo(0, y); }); }
+});
+$('sap').addEventListener('click', async (e) => {
+  const tk = e.target.closest('[data-t]'); if (tk) { islem(tk.dataset.t); return; } const rz = e.target.closest('[data-rz]'); if (rz) { soyle(''); rezAc(rz.dataset.rz, 'MB22'); return; } const b = e.target.closest('[data-i]'); if (!b) return; document.querySelectorAll('#gmenu details').forEach((d) => { d.open = false; }); const i = b.dataset.i, a = E.f === 'detay' ? A[acik] : null;
+  if (i === 'oku') { $('dosya').click(); return; } if (i === 'devam' && E.f === 'giris') { rezMi() ? rezGiris() : giris(); return; } if (i === 'geri' || i === 'iptal') { geriEkran(); return; } if (i === 'kaydet') { kaydetTus(); return; } if (i === 'bul') { bulTus(); return; }
+  if (i.startsWith('yd')) { yedekTik(i, b); return; } if (i.startsWith('gh')) { ghTik(i, b); return; } if (okuTik(i)) return; if (i.startsWith('rz')) { rezTik(i, b); return; } if (rezMi()) { soyle('Bu işlem ürün ağacı ekranında kullanılır.'); return; } if (i === 'rezyap') { if (!a || !a.kalem) return; const Q = yaprakAdet(a.kalem, a.carp), L = secK.size ? Q.filter(({ c }) => secK.has(a.kalem.indexOf(c))) : Q; if (!L.length) { soyle('Alt ağacı olmayan bir kalem seç.'); return; } const r = rezYeni({ uy: a.uy, not: [a.no, a.ad].filter(Boolean).join(' ') }); rEkle(r, L.map(({ c, m }) => ({ n: c.n, a: c.a, y: a.ad || a.no, b: c.b, m, c: 0 }))); rKaydet(r, true); rezOzet(); rezAc(r.id, 'MB22'); soyle(rNo(r) + ' rezervasyonu ' + L.length + ' kalemle açıldı.'); return; }
+  if (!a || !a.kalem) { soyle('Önce bir ürün ağacı aç.'); return; } if (['ekle', 'cikar', 'sil'].includes(i) && E.t !== 'CS02') { E.t = 'CS02'; if (i !== 'sil') { agacCiz(); soyle('Değiştirme ekranına geçildi.'); return; } } const n = +(b.closest('[data-n]')?.dataset.n ?? -1);
+  if (i !== 'sil') silOnay = false;
+  if (i === 'dal') kapaliDal.has(n) ? kapaliDal.delete(n) : kapaliDal.add(n); else if (i === 'devam') gor += 300;
+  else if (i === 'ekle') { gor = Math.max(gor, a.kalem.length); kapaliDal = new Set(); agacCiz(); $('agac').querySelector(`tr[data-n="${a.kalem.length}"] [data-k=n]`)?.focus(); return; }
+  else if (i === 'sec') { secK.has(n) ? secK.delete(n) : secK.add(n); b.closest('[data-n]').classList.toggle('sc', secK.has(n)); if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', secK.has(n)); cerceve(a); return; }
+  else if (i === 'cikar') { if (!secK.size) { soyle('Önce satır başındaki kutudan kalem seç.'); return; } const s = secK.size; a.kalem = a.kalem.filter((c, j) => !secK.has(j)); secK = new Set(); kapaliDal = new Set(); kaydetA(a); agacListe(); soyle(s + ' kalem silindi.'); }
+  else if (i === 'gd') { E.t = E.t === 'CS02' ? 'CS03' : 'CS02'; secK = new Set(); } else if (i === 'cs12') { soyle(''); E.t = 'CS12'; ihtiyac = 1; } else if (i === 'cs02') E.t = 'CS02'; else if (i === 'sekmal' || i === 'sekkat') sek = i === 'sekmal' ? 'mal' : 'kat'; else if (i === 'xls') { indir(() => agacExcel([a]), 'urun-agaci-' + (alnum(a.no) || 'kayit') + '.xlsx'); return; }
+  else if (i === 'kopya') { const y = ekle({ ...a, id: yeniId(), parca: 0, ad: a.ad + ' (kopya)', kalem: a.kalem.map((c) => ({ ...c })) }); ac(y.id); return; }
+  else if (i === 'sil') { if (!silOnay) { silOnay = true; soyle('Ürün ağacı silinsin mi? Araç çubuğundan onayla.'); } else { silOnay = false; a.cop = Date.now(); kaydetA(a, true); acik = ''; E = { t: 'SESSION', f: '' }; soyle('Ürün ağacı silinen kayıtlara taşındı. ZYEDEK ekranından geri alabilirsin.'); agacListe(); } }
+  agacCiz();
+});
+async function agacExcel(L) {
+  const wb = await exceljs(), R = []; for (const [i, a] of L.entries()) (await kalemYukle(a)).forEach((c) => R.push([i + 1, a.no, a.ad, a.uy, a.kul, c.s, c.p, c.t, c.n, c.a, c.m, c.b, c.mk || '', c.k || '']));
+  sayfaYap(wb, 'Ürün ağacı', ['Kayıt', 'Üst malzeme', 'Üst malzeme adı', 'Üretim yeri', 'Kullanım', 'Seviye', 'Kalem', 'Kalem tipi', 'Bileşen', 'Tanım', 'Miktar', 'Birim', 'Marka', 'Sipariş kodu'], [8, 18, 30, 12, 10, 9, 9, 10, 18, 44, 11, 9, 20, 24], R, [1, 6, 11]); return wb.xlsx.writeBuffer();
+}
+self.agacExcel = (i) => agacExcel(i ? [A[i]] : AL());
+$('agachep').onclick = () => indir(() => agacExcel(AL()), 'urun-agaclari.xlsx');
+$('agacara').oninput = agacListe; $('agaclar').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) { soyle(''); ac(b.dataset.a, dar.matches ? 'CS03' : 'CS02'); } };
+$('gstd').onsubmit = (e) => { e.preventDefault(); if ($('tkod').value.trim()) islem($('tkod').value); else if (E.f === 'giris' && !oku) rezMi() ? rezGiris() : giris(); };
+function geriEkran() { if (oku) { oku = null; soyle(''); } else if (E.f === 'detay' && E.t !== 'SESSION') E = { t: E.t, f: 'giris' }; else E = { t: 'SESSION', f: '' }; silOnay = rSil = false; agacListe(); rezOzet(); agacCiz(); }
+function kaydetTus() { if (rezMi()) { const r = Rz[rAc]; if (E.f !== 'detay' || !r) { soyle('Kaydedilecek açık rezervasyon yok.'); return; } rKaydet(r, true); soyle(rNo(r) + ' rezervasyonu kaydedildi.'); return; } const a = A[acik]; if (E.f !== 'detay' || !a || !a.kalem) { soyle('Kaydedilecek açık ürün ağacı yok.'); return; } kaydetA(a, true); agacListe(); soyle((a.no || 'Numarasız') + ' malzemesi için ürün ağacı kaydedildi.'); }
+function bulTus() {
+  if (rezMi()) { if (E.t !== 'MB25') islem('MB25'); $('rq').focus(); return; }
+  if (E.f !== 'detay' || !A[acik]) { if (E.t !== 'SESSION') islem('SESSION'); $('agacara').focus(); return; }
+  if (!$('bulk')) { $('garac').insertAdjacentHTML('beforeend', '<input id="bulk" type="search" placeholder="Kalemlerde bul, Enter" aria-label="Kalemlerde bul" style="width:200px">'); $('bulk').value = bulS; $('bulk').onkeydown = (e) => { if (e.key !== 'Enter') return; bulS = e.target.value; const K = A[acik].kalem, q = sade(bulS.trim()), i0 = +(e.target.dataset.son ?? -1); if (!q) return; for (let j = 1; j <= K.length; j++) { const i = (i0 + j) % K.length; if (sade(K[i].n + ' ' + K[i].a + ' ' + (K[i].k || '')).includes(q)) { gor = Math.max(gor, i + 1); kapaliDal = new Set(); secK = new Set([i]); agacCiz(); bulTus(); $('bulk').dataset.son = i; $('agac').querySelector(`tr[data-n="${i}"]`).scrollIntoView({ block: 'center' }); return; } } soyle('"' + bulS + '" bulunamadı.'); }; } $('bulk').focus();
+}
+addEventListener('keydown', (e) => { if (e.key === 'F3') { e.preventDefault(); document.activeElement.blur(); geriEkran(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); document.activeElement.blur(); kaydetTus(); } });
+
+
+/* dosya okuma */
+const oku1 = async (f) => {
+  if (!f) return; if (f.size > 25e6) { soyle('Dosya çok büyük, en çok 25 MB okunur.'); return; } soyle(f.name + ' okunuyor.');
+  try {
+    const u8 = new Uint8Array(await f.arrayBuffer()); let T;
+    if (ikiliMi(u8)) { if (!self.XLSX) await yukle('xlsx.full.min.js'); const wb = XLSX.read(u8, { type: 'array' }); T = wb.SheetNames.map((n) => ({ ad: n, R: XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '', blankrows: false }) })); }
+    else { const t = metinCoz(u8); T = /<table/i.test(t) ? [...new DOMParser().parseFromString(t, 'text/html').querySelectorAll('table')].map((x, i) => ({ ad: 'Tablo ' + (i + 1), R: [...x.rows].map((r) => [...r.cells].map((c) => c.textContent.trim())) })) : [{ ad: f.name, R: metinTablo(t) }]; }
+    T = T.filter((x) => x.R.length); if (!T.length) { soyle('Dosyada okunacak satır bulunamadı.'); return; }
+    let en = 0, i0 = 0; T.forEach((x, i) => { const n = Object.keys(sutunTani(x.R[baslikBul(x.R)])).length; if (n > en) { en = n; i0 = i; } }); oku = { ad: f.name, T, i: i0, ayni: 'yeni', on: '' }; okuHazir(); soyle('Dosya okundu. Sütunları kontrol edip kaydet.'); agacListe(); agacCiz(); scrollTo(0, 0);
+  } catch (e) { soyle(/password|encrypt/i.test(e && e.message) ? 'Bu Excel şifreli. Şifresini kaldırıp tekrar dene.' : 'Dosya okunamadı. Excel\'de açıp xlsx olarak kaydedip tekrar dene.'); }
+  $('dosya').value = '';
+};
+self.agacOku1 = oku1;
+function okuHazir() { const R = oku.T[oku.i].R; oku.b = baslikBul(R); oku.M = sutunTani(R[oku.b]); oku.u = ustBilgi(R, oku.b); }
+function okuCiz() {
+  const R = oku.T[oku.i].R, H = R[oku.b] || [], s = agacOku(R, oku.b, oku.M, oku.on, oku.u), top = s.L.reduce((t, k) => t + k.kalem.length, 0), en = Math.max(...R.slice(oku.b, oku.b + 30).map((r) => r.length)), yok = oku.M.n === undefined && oku.M.a === undefined; oku.s = s;
+  const sup = s.L.reduce((t, k) => t + k.kalem.filter((c) => c.sup).length, 0), tek = s.L.length <= 1;
+  $('agac').innerHTML = `<h3>${esc(oku.ad)}</h3><div class="ust">${oku.T.length > 1 ? `<label>Sayfa<select data-o="i">${oku.T.map((t, i) => `<option value="${i}"${i === oku.i ? ' selected' : ''}>${esc(t.ad)}</option>`).join('')}</select></label>` : ''}<label>Başlık satırı<input data-o="b" type="number" min="1" max="${R.length}" value="${oku.b + 1}"></label><label>Ondalık işareti<select data-o="on"><option value="">Otomatik (${s.on === ',' ? 'virgül' : 'nokta'})</option><option value=","${oku.on === ',' ? ' selected' : ''}>Virgül: 1.234,50</option><option value="."${oku.on === '.' ? ' selected' : ''}>Nokta: 1,234.50</option></select></label></div>
+  ${tek ? `<div class="ust"><label>Üst malzeme no<input data-u="no" value="${esc(oku.u.no || (s.L[0] || {}).no || '')}"></label><label>Üst malzeme adı<input data-u="ad" value="${esc(oku.u.ad || (s.L[0] || {}).ad || '')}"></label><label>Üretim yeri<input data-u="uy" value="${esc(oku.u.uy)}"></label></div>` : ''}
+  <h3>Sütunlar</h3><div class="ust">${ALANLAR.map(([k, ad]) => `<label>${ad}<select data-m="${k}"><option value="-1">Yok</option>${Array.from({ length: en }, (_, i) => `<option value="${i}"${oku.M[k] === i ? ' selected' : ''}>${esc(yazi(H[i]) || 'Sütun ' + (i + 1))}</option>`).join('')}</select></label>`).join('')}</div>
+  ${yok ? '<p class="uyari">Bileşen no veya Tanım sütununu seç.</p>' : `<div><h3>Önizleme: ${tr(top)} kalem${s.L.length > 1 ? ', ' + s.L.length + ' ayrı ürün ağacı' : ''}</h3><p class="kucuk mut">${s.atla.length ? tr(s.atla.length) + ' satır malzeme içermediği için atlandı. ' : ''}${sup ? tr(sup) + ' kalemde miktar okunamadı, 1 yazıldı.' : ''}</p></div><div class="scroll"><table class="kal on" style="min-width:640px;table-layout:auto"><thead><tr><th>Seviye</th><th>Kalem</th><th>Bileşen no</th><th>Tanım</th><th class="say">Miktar</th><th>Birim</th></tr></thead><tbody>${s.L.flatMap((k) => k.kalem).slice(0, 12).map((c) => `<tr><td>${c.s}</td><td>${esc(c.p)}</td><td>${esc(c.n)}</td><td>${esc(c.a)}</td><td class="say">${c.sup ? 'okunamadı' : tr(c.m, 3).replace(/,?0+$/, '')}</td><td>${esc(c.b)}</td></tr>`).join('')}</tbody></table></div>`}
+  ${s.L.some((k) => k.no && AL().some((a) => a.no === k.no)) ? `<label>Aynı numaralı kayıt var<select data-o="ayni"><option value="yeni">Ayrı kayıt olarak ekle</option><option value="ust"${oku.ayni === 'ust' ? ' selected' : ''}>Eski kaydın üzerine yaz</option></select></label>` : ''}
+  <div class="sat"><button class="dolu" data-i="okukaydet"${top && !yok ? '' : ' disabled'}>${s.L.length > 1 ? s.L.length + ' ürün ağacını kaydet' : 'Ürün ağacını kaydet'}</button><button data-i="okuvaz">Vazgeç</button></div>`;
+}
+$('agac').addEventListener('change', (e) => { if (!oku) return; const d = e.target.dataset, v = e.target.value; if (d.u) { oku.u[d.u] = v.trim(); if (d.u === 'no') oku.u.elle = 1; } else if (d.m) { if (+v < 0) delete oku.M[d.m]; else oku.M[d.m] = +v; } else if (d.o === 'i') { oku.i = +v; okuHazir(); } else if (d.o === 'b') { const R = oku.T[oku.i].R; oku.b = Math.max(0, Math.min(R.length - 1, (+v || 1) - 1)); oku.M = sutunTani(R[oku.b]); } else if (d.o) oku[d.o] = v; const y = scrollY, id = Object.entries(d)[0]; setTimeout(() => { if (!oku) return; okuCiz(); $('agac').querySelector(`[data-${id[0]}="${id[1]}"]`)?.focus({ preventScroll: true }); scrollTo(0, y); }); });
+function okuTik(i) {
+  if (i === 'okuvaz') { oku = null; soyle(''); agacListe(); agacCiz(); return true; } if (i !== 'okukaydet') return false;
+  const s = agacOku(oku.T[oku.i].R, oku.b, oku.M, oku.on, oku.u); let son; s.L.forEach((k) => {
+    const o = { no: s.L.length === 1 && oku.u.elle ? oku.u.no : k.no, ad: s.L.length === 1 && oku.u.ad ? oku.u.ad : k.ad, uy: oku.u.uy || k.uy, kaynak: oku.ad, kalem: k.kalem.map(temizK) }, e = oku.ayni === 'ust' && o.no && AL().find((a) => a.no === o.no);
+    if (e) { Object.assign(e, o); kaydetA(e, true); son = e; } else son = ekle(o); }); const n = s.L.length; ghOkundu(oku.gh); ac(son.id, 'CS02'); soyle(n > 1 ? n + ' ürün ağacı kaydedildi.' : 'Ürün ağacı kaydedildi: ' + son.kalem.length + ' kalem.'); return true;
+}
+$('dosyaac').onclick = () => $('dosya').click(); $('dosya').onchange = (e) => oku1(e.target.files[0]);
+for (const t of ['dragover', 'dragleave', 'drop']) $('birak').addEventListener(t, (e) => { e.preventDefault(); $('birak').classList.toggle('uz', t === 'dragover'); if (t === 'drop') oku1(e.dataTransfer.files[0]); });
+
+/* ---------- rezervasyonlar (MB21, MB22, MB23, MB25) ---------- */
+// Kayıt: rez/<id> tek belge. Kalem: y neresi için, p no, n malzeme, a tanım, m miktar, b birim, d depo, c çekilen
+const RYER = 'pano-rez-1'; let Rz = {}, rAc = '', secR = new Set(), rSil = false, rHazir = false, rSuz = { q: '', acik: true }; const rBek = {}, rZin = {};
+const HAR = { 201: ['Masraf yerine çıkış', 'Masraf yeri'], 221: ['Projeye çıkış', 'Proje (PYP) no'], 261: ['Üretim siparişine çıkış', 'Sipariş no'], 311: ['Depodan depoya transfer', 'Alan depo'] };
+const rezMi = () => E.t.startsWith('MB'), ONEK = matchMedia('(pointer:coarse)').matches ? 'T' : 'B', rNo = (r) => (r.on || 'R') + '-' + String(r.sira).padStart(4, '0'), kalan = (c) => Math.max(0, c.m - (c.c || 0)), miky = (m) => tr(m, 3).replace(/,?0+$/, ''), dar = matchMedia('(max-width:700px)');
+const bugun = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }, gunYaz = (s) => s ? s.split('-').reverse().join('.') : '';
+const sayi1 = (v) => sayiOku(v, String(v).includes(',') ? ',' : '.');
+const rYerel = () => { try { localStorage.setItem(RYER, JSON.stringify(Object.values(Rz))); } catch (e) { if (!db) soyle('Cihaz hafızası dolu, rezervasyon saklanamadı.'); } };
+function rKaydet(r, hemen) {
+  r.tarih = Date.now(); r.yerel = true; rYerel(); clearTimeout(rBek[r.id]); if (!db || !rHazir) return; $('agacyer').textContent = 'Kaydediliyor.';
+  rBek[r.id] = setTimeout(() => { delete rBek[r.id]; const t = r.tarih, { yerel, id, ...v } = r, veri = JSON.parse(JSON.stringify(v)); rZin[r.id] = (rZin[r.id] || Promise.resolve()).then(() => Rz[r.id] && db.doc('rez/' + r.id).set(veri)).then(() => { if (r.tarih === t) { r.yerel = false; rYerel(); } $('agacyer').textContent = yerMetni(); }).catch(() => { $('agacyer').textContent = 'Cihaz hafızasına yazılamadı. Hemen yedek al.'; }); }, hemen ? 0 : 900);
+}
+function rezBasla() { try { for (const r of JSON.parse(localStorage.getItem(RYER)) || []) if (r && r.id && Array.isArray(r.kalem)) Rz[r.id] = r; } catch (e) {} rezOzet(); }
+function rezDb() {
+  db.collection('rez').onSnapshot((q) => {
+    const var1 = new Set(); let degisti = false; q.docs.forEach((x) => { const v = x.data(), e = Rz[x.id]; var1.add(x.id); if (e && (e.yerel || rBek[x.id] || e.tarih === v.tarih)) return; Rz[x.id] = { ...JSON.parse(JSON.stringify(v)), id: x.id }; degisti = true; });
+    if (!q.metadata.fromCache) { const ilk = !rHazir; rHazir = true; Object.values(Rz).forEach((r) => { if ((ilk && r.yerel) || (!var1.has(r.id) && !r.yerel)) { const t = r.tarih; rKaydet(r); r.tarih = t; } }); rYerel(); }
+    rezOzet(); if (degisti && rezMi() && !$('agac').contains(document.activeElement)) agacCiz();
+  }, () => { rHazir = false; });
+}
+const rSirali = () => Object.values(Rz).filter((r) => !r.cop).sort((a, b) => a.id < b.id ? 1 : -1);
+function rezOzet() {
+  const L = rSirali().filter((r) => r.kalem.some((c) => kalan(c) > 0) || !r.kalem.length); $('rezsay').textContent = L.length ? 'Açık rezervasyonlar (' + L.length + ')' : 'Açık rezervasyon yok';
+  $('rezler').innerHTML = L.slice(0, 8).map((r) => `<button type="button" data-rz="${r.id}" style="display:block;width:100%;text-align:left;padding:7px 8px"><strong>${rNo(r)}</strong> ${esc(r.kisi || '')}<br><span class="mut">${gunYaz(r.gun)}, ${r.kalem.length} kalem, ${r.kalem.filter((c) => kalan(c) > 0).length} açık</span></button>`).join('') || '<p>Aldığın malzemeyi kaydetmek için MB21 aç.</p>'; $('rezno').innerHTML = rSirali().map((r) => `<option value="${rNo(r)}">${esc(r.kisi || '')}</option>`).join('');
+}
+const rezAc = (id, t) => { rAc = id; E = { t: t || 'MB22', f: 'detay' }; oku = null; secR = new Set(); rSil = false; malzIndeks(); agacCiz(); scrollTo(0, 0); };
+const rezYeni = (o) => { const r = { id: yeniId(), on: ONEK, sira: Math.max(0, ...Object.values(Rz).filter((x) => x.on === ONEK).map((x) => x.sira || 0)) + 1, gun: bugun(), har: '201', hesap: '', uy: '', depo: '', kisi: S.rezKisi || '', sapno: '', not: '', kalem: [], ...o }; Rz[r.id] = r; rKaydet(r, true); rezOzet(); return r; };
+function rEkle(r, L) { L.forEach((c) => { const v = r.kalem.find((k) => k.b === c.b && (k.y || '') === (c.y || '') && (c.n ? alnum(k.n) === alnum(c.n) : !k.n && k.a === c.a)); if (v) { v.m += c.m; if (c.c) v.c = (v.c || 0) + c.c; } else r.kalem.push({ p: String((parseInt((r.kalem.at(-1) || {}).p) || 0) + 1).padStart(4, '0'), n: '', a: '', y: '', m: 1, b: 'ADT', d: r.depo || '', c: 0, ...c }); }); }
+
+/* malzeme arama: ürün ağaçları, eski rezervasyonlar, katalog */
+let MZ = new Map(); const mzAd = (x) => (x.n ? x.n + ' | ' : '') + x.a;
+function malzListe() {
+  MZ = new Map(); const koy = (n, a, b) => { const x = { n: n || '', a: a || '', b: b || 'ADT' }, k = mzAd(x); if ((x.n || x.a) && !MZ.has(k)) MZ.set(k, x); };
+  Object.values(Rz).forEach((r) => r.kalem.forEach((c) => koy(c.n, c.a, c.b))); AL().forEach((a) => (a.kalem || []).forEach((c) => koy(c.n, c.a, c.b)));
+  $('yerler').innerHTML = [...new Set(Object.values(Rz).flatMap((r) => r.kalem.map((c) => c.y)).concat(AL().map((a) => a.ad || a.no)).filter(Boolean))].slice(0, 300).map((k) => `<option value="${esc(k)}"></option>`).join('');
+  $('mzler').innerHTML = [...MZ.keys()].slice(0, 3000).map((k) => `<option value="${esc(k)}"></option>`).join('');
+}
+async function malzIndeks() { malzListe(); let y = 0; for (const a of AL().filter((x) => !x.kalem).sort((p, q) => q.tarih - p.tarih).slice(0, 25)) try { await kalemYukle(a); y = 1; } catch (e) {} if (y) malzListe(); }
+const mzBul = (v) => { const h = MZ.get(v); if (h) return h; const q = alnum(v); return q ? [...MZ.values()].find((x) => x.n && alnum(x.n) === q) : null; };
+const mzCoz = (v) => { const h = mzBul(v); return h ? { ...h } : /^\S*\d\S*$/.test(v) ? { n: v, a: '', b: 'ADT' } : { n: '', a: v, b: 'ADT' }; };
+
+function rezCerceve(r) {
+  $('gbaslangic').hidden = true; $('agac').hidden = false; $('gkod').textContent = E.t; $('gbas').textContent = ISLEM[E.t] + (E.f === 'giris' ? ': başlangıç ekranı' : r ? ': ' + rNo(r) : '');
+  const y = E.t === 'MB22'; $('garac').innerHTML = E.f === 'giris' ? dugme('devam', 'Devam') : E.t === 'MB25' ? `<button type="button" data-t="MB21">Yeni rezervasyon</button>` + dugme('rzxls', 'Excel indir') : (y ? dugme('rzgd', 'Görüntüle') + dugme('rzaldim', secR.size ? 'Seçilenleri aldım' : 'Hepsini aldım', r.kalem.length ? '' : ' disabled') + dugme('rzcikar', 'Seçili kalemleri sil', secR.size ? '' : ' disabled') : dugme('rzgd', 'Değiştir')) + dugme('rzxls', 'Excel indir', r.kalem.length ? '' : ' disabled') + (rSil ? dugme('rzsil', 'Evet, rezervasyonu sil') + dugme('rzvaz', 'Vazgeç') : y ? dugme('rzsil', 'Rezervasyonu sil') : '');
+}
+function rezCiz() {
+  const el = $('agac'), r = Rz[rAc]; if (E.f === 'detay' && !r) { E = { t: 'MB25', f: 'liste' }; } rezCerceve(E.f === 'detay' ? r : null);
+  const harS = (v, x) => `<select ${x}>${Object.keys(HAR).map((k) => `<option value="${k}"${k === String(v) ? ' selected' : ''}>${k} ${HAR[k][0]}</option>`).join('')}</select>`;
+  if (E.f === 'giris') {
+    const son = rSirali()[0] || {}; el.innerHTML = `<div class="gk"><form class="gform" id="gform">` + (E.t === 'MB21' ? `<label><span>İhtiyaç tarihi</span><input id="r-gun" type="date" value="${bugun()}"></label><label><span>Kime</span><input id="g-no" value="${esc(S.rezKisi || '')}" placeholder="Ad soyad" autocomplete="name"></label><label><span>Hareket türü</span>${harS(son.har || 201, 'id="r-har"')}</label><label><span id="r-hesad">${HAR[son.har || 201][1]}</span><input id="r-hesap" value="${esc(son.hesap || '')}"></label><label><span>Üretim yeri</span><input id="r-uy" value="${esc(son.uy || '')}"></label><label><span>Depo yeri</span><input id="r-depo" value="${esc(son.depo || '')}"></label>` : `<label><span>Rezervasyon</span><input id="g-no" list="rezno" autocomplete="off" value="${r ? rNo(r) : ''}"></label>`) + '<button hidden>Devam</button></form></div>';
+    $('gform').onsubmit = (e) => { e.preventDefault(); rezGiris(); }; if ($('r-har')) $('r-har').onchange = (e) => { $('r-hesad').textContent = HAR[e.target.value][1]; }; return;
+  }
+  if (E.t === 'MB25') {
+    el.innerHTML = `<div class="gk"><div class="sat"><input id="rq" type="search" placeholder="Ürün kodu, tanım, yer, kişi ara" aria-label="Rezervasyonlarda ara" value="${esc(rSuz.q)}" style="flex:1 1 220px;width:auto"><label style="display:flex;gap:8px;align-items:center;min-height:34px"><input id="racik" type="checkbox" style="width:20px;height:20px"${rSuz.acik ? ' checked' : ''}><span>Sadece açık kalemler</span></label></div></div><div id="rliste"></div>`;
+    const yaz = () => { const L = rezSuz(); $('rliste').innerHTML = L.length ? (dar.matches ? L.slice(0, 200).map(({ r: x, c }) => `<button type="button" data-rz="${x.id}" style="display:block;width:100%;text-align:left;padding:9px 10px;margin-bottom:6px"><strong>${esc(c.a || c.n)}</strong><br>${c.a ? esc(c.n) + '<br>' : ''}<span class="mut">${rNo(x)}, ${esc(x.kisi)}, ${gunYaz(x.gun)}</span>${c.y ? '<br>Neresi için: ' + esc(c.y) : ''}<br>Adet ${miky(c.m)}, alınan ${miky(c.c || 0)}, açık ${miky(kalan(c))} ${esc(c.b)}</button>`).join('') : `<div class="scroll"><table class="kal"><thead><tr><th style="width:80px">Rez. no</th><th style="width:94px">Tarih</th><th style="width:130px">Kime</th><th style="width:130px">Ürün kodu</th><th>Tanımı</th><th style="width:150px">Neresi için</th><th style="width:64px">Adet</th><th style="width:66px">Alınan</th><th style="width:60px">Açık</th><th style="width:48px">ÖB</th></tr></thead><tbody>${L.slice(0, 500).map(({ r: x, c }) => `<tr><td><button type="button" data-rz="${x.id}" style="background:none;text-decoration:underline">${rNo(x)}</button></td><td class="y">${gunYaz(x.gun)}</td><td class="y">${esc(x.kisi)}</td><td class="y">${esc(c.n)}</td><td class="y">${esc(c.a)}</td><td class="y">${esc(c.y || '')}</td><td class="y say">${miky(c.m)}</td><td class="y say">${miky(c.c || 0)}</td><td class="y say"><strong>${miky(kalan(c))}</strong></td><td class="y">${esc(c.b)}</td></tr>`).join('')}</tbody></table></div>`) : '<p>Bu seçime uyan kalem yok.</p>'; };
+    yaz(); $('rq').oninput = (e) => { rSuz.q = e.target.value; yaz(); }; $('racik').onchange = (e) => { rSuz.acik = e.target.checked; yaz(); }; return;
+  }
+  const y = E.t === 'MB22', ro = y ? '' : ' readonly', ds = y ? '' : ' disabled', in1 = (c, k, x, ek = '') => `<input data-r="${k}" value="${esc(k === 'm' || k === 'c' ? miky(c[k] || 0) : c[k] ?? '')}" aria-label="${x}"${k === 'm' || k === 'c' ? ' inputmode="decimal" class="say"' : ''}${ek}${ro}>`, top = r.kalem.filter((c) => kalan(c) > 0).length;
+  el.innerHTML = `<details class="gk" style="display:block"${dar.matches ? '' : ' open'}><summary>${esc(r.kisi || 'Kişi yazılmadı')}, ${gunYaz(r.gun)}, ${r.har} ${HAR[r.har][0]}<span style="margin-left:auto;padding-left:10px;font-weight:400;text-decoration:underline">Bilgiler</span></summary><div class="gbsl"><label><span>Kime</span><input data-h="kisi" value="${esc(r.kisi)}"${ro}></label><label><span>İhtiyaç tarihi</span><input data-h="gun" type="date" value="${r.gun}"${ro}></label><label><span>Hareket türü</span>${harS(r.har, 'data-h="har"' + ds)}</label><label><span>${HAR[r.har][1]}</span><input data-h="hesap" value="${esc(r.hesap)}"${ro}></label><label><span>Üretim yeri</span><input data-h="uy" value="${esc(r.uy)}"${ro}></label><label><span>Depo yeri</span><input data-h="depo" value="${esc(r.depo)}"${ro}></label><label><span>SAP rez. no</span><input data-h="sapno" value="${esc(r.sapno)}" placeholder="SAP'ye girince yaz"${ro}></label><label><span>Not</span><input data-h="not" value="${esc(r.not)}"${ro}></label></div></details>` +
+  (y ? `<form class="gk" id="rform"><h3>Malzeme ekle</h3><div class="ust"><label>Ürün kodu<input id="r-mz" list="mzler" autocomplete="off"></label><label>Tanımı<input id="r-tan" autocomplete="off"></label><label>Neresi için<input id="r-yer" list="yerler" autocomplete="off" value="${esc(S.rezYer || '')}" placeholder="Makina, bölüm, iş"></label><div class="sat" style="flex-wrap:nowrap;align-items:end"><label style="flex:1">Adet<input id="r-mik" inputmode="decimal" value="1" style="width:100%;text-align:right"></label><label style="flex:1">Birim<input id="r-bir" value="ADT" style="width:100%"></label></div></div><div class="sat"><label style="display:flex;gap:8px;align-items:center;min-height:34px"><input id="r-al" type="checkbox" style="width:22px;height:22px"${S.rezAldim === false ? '' : ' checked'}><span>Malzemeyi aldım</span></label><button style="flex:1 0 90px;font-weight:700">Ekle</button></div><div class="sat">${dugme('rzagac', 'Ürün ağacından ekle')}</div><div id="ragac"></div></form>` : '') +
+  (!r.kalem.length ? '<p>Henüz malzeme yok.</p>' : dar.matches ? r.kalem.map((c, i) => `<div class="gk" data-n="${i}" style="gap:8px;${kalan(c) ? '' : 'background:#d9ead3'}"><div class="sat" style="flex-wrap:nowrap;align-items:flex-start">${y ? `<input type="checkbox" data-i="rzsec" aria-label="Kalemi seç" style="width:24px;height:24px;flex:none"${secR.has(i) ? ' checked' : ''}>` : ''}<div style="flex:1;overflow-wrap:anywhere"><strong>${esc(c.a || c.n)}</strong>${c.a && c.n ? `<br><span class="mut">Kod: ${esc(c.n)}</span>` : ''}</div><span>${kalan(c) ? miky(kalan(c)) + ' ' + esc(c.b) + ' açık' : 'Alındı'}</span></div>${!c.a || !c.n ? `<label>${c.n ? 'Tanımı' : 'Ürün kodu'}${c.n ? in1(c, 'a', 'Tanımı') : in1(c, 'n', 'Ürün kodu')}</label>` : ''}<label>Neresi için${in1(c, 'y', 'Neresi için', ' list="yerler"')}</label><div class="sat" style="flex-wrap:nowrap"><label style="flex:1">Adet${in1(c, 'm', 'Adet')}</label><label style="flex:1">Alınan${in1(c, 'c', 'Alınan miktar')}</label>${y && kalan(c) ? `<span style="flex:1;align-self:end">${dugme('rzal1', 'Aldım', ' style="width:100%"')}</span>` : ''}</div></div>`).join('')
+    : `<div class="scroll"><table class="kal"><thead><tr><th style="width:30px"></th><th style="width:58px">Kalem</th><th style="width:140px">Ürün kodu</th><th>Tanımı</th><th style="width:190px">Neresi için</th><th style="width:78px">Adet</th><th style="width:50px">ÖB</th><th style="width:78px">Alınan</th><th style="width:66px">Açık</th></tr></thead><tbody>${r.kalem.map((c, i) => `<tr data-n="${i}"${secR.has(i) ? ' class="sc"' : ''}><td>${y ? `<button type="button" class="rs" data-i="rzsec" aria-pressed="${secR.has(i)}" aria-label="Kalemi seç">&nbsp;</button>` : ''}</td><td class="y">${esc(c.p)}</td><td>${in1(c, 'n', 'Ürün kodu')}</td><td>${in1(c, 'a', 'Tanımı')}</td><td>${in1(c, 'y', 'Neresi için', ' list="yerler"')}</td><td>${in1(c, 'm', 'Adet')}</td><td>${in1(c, 'b', 'Ölçü birimi')}</td><td>${in1(c, 'c', 'Alınan adet')}</td><td class="y say"${kalan(c) ? '' : ' style="background:#d9ead3"'}>${miky(kalan(c))}</td></tr>`).join('')}</tbody></table></div>`) + (r.kalem.length ? `<p class="mut">${r.kalem.length} kalem, ${top ? top + ' kalem açık' : 'hepsi alındı'}</p>` : '');
+  if (y) { $('r-mz').onchange = () => { const h = mzBul($('r-mz').value.trim()); if (h) { $('r-mz').value = h.n; if (h.a) $('r-tan').value = h.a; $('r-bir').value = h.b; } }; $('rform').onsubmit = (e) => { e.preventDefault(); let n = $('r-mz').value.trim(), a = $('r-tan').value.trim(); const m = sayi1($('r-mik').value), al = $('r-al').checked, y = $('r-yer').value.trim(), h = n && mzBul(n); if (h) { n = h.n; a = a || h.a; } if (!n && !a) { soyle('Ürün kodunu veya tanımını yaz.'); $('r-mz').focus(); return; } if (!(m > 0)) { soyle('Adet sıfırdan büyük olmalı.'); $('r-mik').focus(); return; } S.rezAldim = al; S.rezYer = y; kaydet(); rEkle(r, [{ n, a, y, m, b: $('r-bir').value.trim().toUpperCase() || 'ADT', c: al ? m : 0 }]); malzListe(); rBitti(r, (a || n) + ' eklendi: ' + miky(m)); $('r-mz').focus(); }; }
+}
+const rBitti = (r, t) => { rKaydet(r); rezOzet(); if (t) soyle(t); agacCiz(); };
+const rezSuz = () => { const q = sade(rSuz.q.trim()); return rSirali().flatMap((r) => r.kalem.map((c) => ({ r, c }))).filter(({ r, c }) => (!rSuz.acik || kalan(c) > 0) && (!q || sade([rNo(r), r.kisi, r.sapno, r.hesap, c.n, c.a, c.y].join(' ')).includes(q))); };
+function rezGiris() {
+  const v = $('g-no').value.trim(); if (E.t === 'MB21') { if (!v) { soyle('Malzemenin kime ayrılacağını yaz.'); $('g-no').focus(); return; } S.rezKisi = v; kaydet(); const g = (i) => $('r-' + i).value.trim(); const r = rezYeni({ kisi: v, gun: g('gun') || bugun(), har: g('har'), hesap: g('hesap'), uy: g('uy'), depo: g('depo') }); rezAc(r.id, 'MB22'); soyle(rNo(r) + ' rezervasyonu açıldı. Malzemeleri ekle.'); $('r-mz').focus(); return; }
+  const n = +(/\d+/.exec(v) || [0])[0], L = rSirali().filter((x) => x.sira === n), h = (/[RTB]/.exec(v.toUpperCase()) || [''])[0], r = h ? L.find((x) => (x.on || 'R') === h) : L.find((x) => x.on === ONEK) || L[0]; if (!r) { soyle((v || 'Bu') + ' rezervasyonu bulunamadı.'); return; } soyle(''); rezAc(r.id, E.t);
+}
+$('agac').addEventListener('change', (e) => {
+  const r = Rz[rAc], t = e.target; if (!rezMi() || E.f !== 'detay' || !r) return; const v = t.value.trim();
+  if (t.dataset.h) { r[t.dataset.h] = v; if (t.dataset.h === 'kisi' && v) { S.rezKisi = v; kaydet(); } rKaydet(r); rezOzet(); if (t.dataset.h === 'har') agacCiz(); return; }
+  if (t.dataset.k1) return; const k = t.dataset.r, kut = t.closest('[data-n]'); if (!k || !kut) return; const c = r.kalem[+kut.dataset.n]; if (k === 'm' || k === 'c') { const m = sayi1(v); if (!(m >= 0)) { soyle('Miktar sayı olmalı.'); t.value = miky(c[k] || 0); return; } c[k] = m; if (k === 'c' && m > c.m) soyle('Alınan miktar istenenden fazla.'); } else c[k] = v;
+  rKaydet(r); rezOzet(); const Y = scrollY; setTimeout(() => { const f = document.activeElement, n = f.closest && f.closest('[data-n]')?.dataset.n, q = f.dataset && f.dataset.r; if (!q && $('rform') && $('rform').contains(f)) return; agacCiz(); if (n && q) $('agac').querySelector(`[data-n="${n}"] [data-r="${q}"]`)?.focus({ preventScroll: true }); scrollTo(0, Y); });
+});
+async function rezTik(i, b) {
+  if (i === 'rzxls') { const r = E.f === 'detay' && Rz[rAc]; indir(() => rezExcel(r ? r.kalem.map((c) => ({ r, c })) : rezSuz()), r ? 'rezervasyon-' + rNo(r) + '.xlsx' : 'rezervasyon-listesi.xlsx'); return; }
+  const r = Rz[rAc]; if (!r || E.f !== 'detay') return; const n = +(b.closest('[data-n]')?.dataset.n ?? -1); if (i !== 'rzsil') rSil = false;
+  if (i === 'rzgd') { E.t = E.t === 'MB22' ? 'MB23' : 'MB22'; secR = new Set(); } else if (i === 'rzsec') { secR.has(n) ? secR.delete(n) : secR.add(n); if (b.tagName === 'BUTTON') { b.setAttribute('aria-pressed', secR.has(n)); b.closest('tr').classList.toggle('sc', secR.has(n)); } rezCerceve(r); return; }
+  else if (i === 'rzal1') { r.kalem[n].c = r.kalem[n].m; rBitti(r, (r.kalem[n].a || r.kalem[n].n) + ' alındı.'); return; } else if (i === 'rzaldim') { const L = secR.size ? [...secR] : r.kalem.map((_, j) => j); L.forEach((j) => { r.kalem[j].c = Math.max(r.kalem[j].c || 0, r.kalem[j].m); }); secR = new Set(); rBitti(r, L.length + ' kalem alındı olarak işaretlendi.'); return; }
+  else if (i === 'rzcikar') { const s = secR.size; r.kalem = r.kalem.filter((_, j) => !secR.has(j)); secR = new Set(); rBitti(r, s + ' kalem silindi.'); return; }
+  else if (i === 'rzsil') { if (!rSil) { rSil = true; soyle('Rezervasyon silinsin mi? Araç çubuğundan onayla.'); } else { rSil = false; r.cop = Date.now(); rKaydet(r, true); rezOzet(); E = { t: 'MB25', f: 'liste' }; soyle(rNo(r) + ' silinen kayıtlara taşındı. ZYEDEK ekranından geri alabilirsin.'); } }
+  else if (i === 'rzagac') { const T = AL().sort((p, q) => q.tarih - p.tarih); if (!T.length) { soyle('Kayıtlı ürün ağacı yok. Önce Excel dosyası oku.'); return; } $('ragac').innerHTML = `<label>Ürün ağacı<select id="ragsec"><option value="">Seç</option>${T.map((a) => `<option value="${a.id}">${esc((a.no || 'Numara yok') + ' ' + a.ad)}</option>`).join('')}</select></label><div id="ragkal"></div>`; $('ragsec').onchange = (e) => ragacKalem(r, A[e.target.value]); $('ragsec').focus(); return; }
+  agacCiz();
+}
+async function ragacKalem(r, a) {
+  if (!a) { $('ragkal').innerHTML = ''; return; } $('ragkal').innerHTML = '<p>Kalemler okunuyor.</p>'; try { await kalemYukle(a); } catch (e) { $('ragkal').innerHTML = '<p>Kalemler okunamadı. Tekrar seç.</p>'; return; } if (!$('ragkal')) return;
+  const Y = yaprakAdet(a.kalem, a.carp); $('ragkal').innerHTML = `<input id="ragq" type="search" placeholder="Kalem ara" aria-label="Kalem ara" style="width:100%;margin:6px 0"><div style="max-height:300px;overflow:auto;background:#fff;border:1px solid #c3d1df">${Y.map(({ c, m }, i) => `<label data-q="${esc(sade(c.n + ' ' + c.a))}" style="display:flex;gap:10px;align-items:center;padding:7px 8px;border-bottom:1px solid #dbe6f0"><input type="checkbox" value="${i}" data-k1="1" style="width:22px;height:22px;flex:none"><span style="flex:1;overflow-wrap:anywhere">${esc(c.a || c.n)}<br><span class="mut">${esc(c.n)}</span></span><span>${miky(m)} ${esc(c.b)}</span></label>`).join('')}</div><button type="button" id="ragekle" style="margin-top:8px;width:100%;font-weight:700">Seçilenleri ekle</button>`;
+  $('ragq').oninput = (e) => { const q = sade(e.target.value.trim()); $('ragkal').querySelectorAll('[data-q]').forEach((x) => { x.style.display = x.dataset.q.includes(q) ? 'flex' : 'none'; }); };
+  $('ragekle').onclick = () => { const L = [...$('ragkal').querySelectorAll('input:checked')].map((x) => Y[+x.value]); if (!L.length) { soyle('Önce kalem seç.'); return; } const al = $('r-al').checked, y = $('r-yer').value.trim() || a.ad || a.no; rEkle(r, L.map(({ c, m }) => ({ y, n: c.n, a: c.a, b: c.b, m, c: al ? m : 0 }))); rBitti(r, L.length + ' kalem eklendi.'); };
+}
+async function rezExcel(L) { const wb = await exceljs(); sayfaYap(wb, 'Rezervasyon', ['Rez. no', 'SAP rez. no', 'İhtiyaç tarihi', 'Kime', 'Hareket türü', 'Masraf yeri / sipariş', 'Üretim yeri', 'Kalem', 'Ürün kodu', 'Tanımı', 'Neresi için', 'Adet', 'Alınan', 'Açık', 'Birim', 'Depo yeri', 'Not'], [10, 14, 13, 20, 28, 20, 11, 8, 18, 42, 26, 10, 10, 10, 8, 10, 26], L.map(({ r, c }) => [rNo(r), r.sapno, gunYaz(r.gun), r.kisi, r.har + ' ' + HAR[r.har][0], r.hesap, r.uy, c.p, c.n, c.a, c.y || '', c.m, c.c || 0, kalan(c), c.b, c.d, r.not]), [12, 13, 14]); return wb.xlsx.writeBuffer(); }
+self.rezExcel = () => rezExcel(rezSuz());
+/* gizli GitHub deposundaki Excel dosyaları (ZGITHUB). Anahtar yalnızca bu cihazda durur, yedeğe girmez. */
+const GYER = 'sap-takip-github'; let gh = null, ghL = null, ghHata = '', ghDepo = null; try { gh = JSON.parse(localStorage.getItem(GYER)); } catch (e) {}
+const ghSakla = () => { try { gh ? localStorage.setItem(GYER, JSON.stringify(gh)) : localStorage.removeItem(GYER); } catch (e) {} };
+async function ghAl(yol, ham) {
+  let r; try { r = await fetch('https://api.github.com/repos/' + encodeURIComponent(gh.o) + '/' + encodeURIComponent(gh.r) + yol, { cache: 'no-store', headers: { Authorization: 'Bearer ' + gh.k, Accept: ham ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' } }); } catch (e) { throw new Error('GitHub\'a ulaşılamadı. İnternetini kontrol et.'); }
+  if (r.ok) return ham ? r.arrayBuffer() : r.json(); throw new Error(r.status === 401 ? 'Erişim anahtarı geçersiz veya süresi dolmuş.' : r.status === 404 ? 'Depo bulunamadı veya anahtarın bu depoya izni yok.' : r.status === 409 ? 'Depo boş.' : r.status === 403 || r.status === 429 ? 'GitHub izin vermedi. Anahtarın iznini kontrol et veya biraz sonra dene.' : 'GitHub hatası: ' + r.status);
+}
+async function ghListe() {
+  ghHata = ''; try { ghDepo = await ghAl(''); const t = await ghAl('/git/trees/' + encodeURIComponent(ghDepo.default_branch) + '?recursive=1'); ghL = t.tree.filter((x) => x.type === 'blob' && /\.(xlsx|xls|xlsm|xlsb|csv|txt|tsv)$/i.test(x.path) && !/(^|\/)~\$/.test(x.path)).map((x) => ({ yol: x.path, sha: x.sha, boy: x.size || 0 })).sort((a, b) => a.yol.localeCompare(b.yol, 'tr', { numeric: true })); }
+  catch (e) { ghHata = e.message; if (e.message === 'Depo boş.') { ghL = []; ghHata = ''; } }
+}
+const ghDurum = (x) => { const s = (gh.ok || {})[x.yol]; return !s ? 'Yeni' : s === x.sha ? 'Okundu' : 'Değişti'; }, ghYeni = () => (ghL || []).filter((x) => ghDurum(x) !== 'Okundu').length;
+function ghCiz() {
+  $('gbaslangic').hidden = true; $('agac').hidden = false; $('gkod').textContent = E.t; $('gbas').textContent = ISLEM[E.t]; $('garac').innerHTML = gh ? dugme('ghyenile', 'Listeyi yenile') + dugme('ghkes', 'Bağlantıyı kaldır') : '';
+  if (!gh) {
+    $('agac').innerHTML = `<div class="gk"><h3>Gizli depoya bağlan</h3><form class="gform" id="ghform"><label><span>Kullanıcı adı</span><input id="gh-o" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><label><span>Depo adı</span><input id="gh-r" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="sap-excel" required></label><label><span>Erişim anahtarı</span><input id="gh-k" type="password" autocomplete="off" required></label><span></span><button style="font-weight:700">Bağlan</button></form><p class="mut">Anahtarı GitHub'da sadece bu depo için, yalnız okuma (Contents: Read-only) izniyle oluştur. Anahtar bu cihazda saklanır.</p></div>`;
+    $('ghform').onsubmit = async (e) => { e.preventDefault(); gh = { o: $('gh-o').value.trim(), r: $('gh-r').value.trim(), k: $('gh-k').value.trim(), ok: {} }; soyle('Bağlanıyor.'); await ghListe(); if (ghHata) { soyle(ghHata); gh = null; return; } ghSakla(); soyle('Bağlandı: ' + ghL.length + ' dosya bulundu.'); agacCiz(); }; return;
+  }
+  const L = ghL || []; $('agac').innerHTML = (ghDepo && ghDepo.private === false ? '<div class="uyari"><strong>Bu depo herkese açık.</strong> Firma dosyalarını internette herkes görebilir. GitHub\'da depoyu Private yap.</div>' : '') + `<div class="gk"><h3>${esc(gh.o + '/' + gh.r)}${ghL ? ' (' + L.length + ' dosya)' : ''}</h3>${ghHata ? `<p>${esc(ghHata)} Daha önce okuyup kaydettiğin ürün ağaçları internetsiz de açılır.</p>` : !ghL ? '<p>Dosyalar listeleniyor.</p>' : !L.length ? '<p>Depoda Excel dosyası yok.</p>' : L.map((x, i) => `<button type="button" data-i="ghac" data-g="${i}" style="display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px"><span style="flex:1;overflow-wrap:anywhere"><strong>${esc(x.yol)}</strong><br><span class="mut">${tr(Math.max(1, Math.round(x.boy / 1024)))} KB</span></span><span${ghDurum(x) === 'Okundu' ? ' class="mut"' : ' style="font-weight:700"'}>${ghDurum(x)}</span></button>`).join('')}</div>`;
+  if (!ghL && !ghHata) ghListe().then(() => { if (E.t === 'ZGITHUB' && !oku) agacCiz(); });
+}
+async function ghTik(i, b) {
+  if (i === 'ghyenile') { ghL = null; ghHata = ''; agacCiz(); return; } if (i === 'ghkes') { gh = ghL = null; ghSakla(); soyle('Bağlantı kaldırıldı, anahtar bu cihazdan silindi.'); agacCiz(); return; }
+  const x = ghL[+b.dataset.g]; if (x.boy > 25e6) { soyle('Dosya çok büyük, en çok 25 MB okunur.'); return; } soyle(x.yol + ' indiriliyor.'); let v; try { v = await ghAl('/git/blobs/' + x.sha, true); } catch (e) { soyle(e.message); return; }
+  const eski = (gh.ok || {})[x.yol]; oku = null; await oku1(new File([v], x.yol.split('/').pop())); if (oku) { oku.gh = x; if (eski) { oku.ayni = 'ust'; agacCiz(); } }
+}
+const ghOkundu = (x) => { if (!gh || !x) return; gh.ok = { ...gh.ok, [x.yol]: x.sha }; ghSakla(); };
+if (gh) setTimeout(async () => { if (!navigator.onLine) return; await ghListe(); const n = ghYeni(); if (n && E.t === 'SESSION' && !oku) soyle('GitHub deposunda ' + n + ' yeni veya değişmiş dosya var. ZGITHUB ekranını aç.'); }, 1500);
+
+/* yedek ve silinen kayıtlar */
+const sonYedek = () => { try { return +localStorage.getItem('pano-yedek') || 0; } catch (e) { return 0; } };
+function yedekCiz() {
+  $('gbaslangic').hidden = true; $('agac').hidden = false; $('gkod').textContent = E.t; $('gbas').textContent = ISLEM[E.t]; $('garac').innerHTML = dugme('ydal', 'Yedek indir') + dugme('ydyukle', 'Yedekten geri yükle');
+  const L = Object.values(A).filter((a) => a.cop).map((a) => ({ t: 'a', id: a.id, ad: 'Ürün ağacı ' + (a.no || '') + ' ' + a.ad, z: a.cop })).concat(Object.values(Rz).filter((x) => x.cop).map((x) => ({ t: 'r', id: x.id, ad: 'Rezervasyon ' + rNo(x) + ' ' + (x.kisi || ''), z: x.cop }))).sort((p, q) => q.z - p.z), y = sonYedek();
+  $('agac').innerHTML = `<div class="gk"><h3>Yedek</h3><p>${AL().length} ürün ağacı ve ${rSirali().length} rezervasyon tek dosyaya alınır. Kayıtların tek kopyası bu cihazda olduğu için ayda bir yedek al ve iCloud'a koy.</p><p>Bilgisayar ile telefon arasında kayıt taşımak için de bunu kullan: birinde yedek indir, diğerinde geri yükle. Her kaydın yeni olanı kalır, diğerleri silinmez.</p><p class="mut">${y ? 'Bu cihazda son yedek: ' + zaman(y) : 'Bu cihazda henüz yedek alınmadı.'}</p><p class="mut">Program sürümü: 26.12.2026 19:13</p></div><div class="gk"><h3>Silinen kayıtlar (${L.length})</h3>${L.length ? L.map((x) => `<div class="sat" style="flex-wrap:nowrap;border-bottom:1px solid #c3d1df;padding-bottom:6px"><span style="flex:1;overflow-wrap:anywhere">${esc(x.ad)}<br><span class="mut">Silindi: ${zaman(x.z)}</span></span>${dugme('ydgeri', 'Geri al', ` data-c="${x.t}" data-id="${x.id}"`)}</div>`).join('') : '<p>Silinen kayıt yok.</p>'}</div>`;
+}
+async function yedekVeri() { const L = []; for (const a of Object.values(A)) { await kalemYukle(a); const { yerel, parca, ...v } = a; L.push(v); } return JSON.stringify({ tur: 'sap-takip-yedek', surum: 2, tarih: Date.now(), agac: L, rez: Object.values(Rz).map(({ yerel, ...v }) => v) }); }
+self.yedekVeri = yedekVeri;
+async function yedekTik(i, b) {
+  if (i === 'ydyukle') { $('yedekdosya').click(); return; }
+  if (i === 'ydgeri') { const id = b.dataset.id; if (b.dataset.c === 'a') { const a = A[id]; try { await kalemYukle(a); } catch (e) { soyle('Kayıt okunamadı. Bağlantını kontrol edip tekrar dene.'); return; } a.cop = 0; kaydetA(a, true); agacListe(); } else { Rz[id].cop = 0; rKaydet(Rz[id], true); rezOzet(); } soyle('Kayıt geri alındı.'); agacCiz(); return; }
+  if (!xl) { soyle('Bu görünümde dosya indirilemiyor. Programı tarayıcıda açıp dene.'); return; }
+  try { soyle('Yedek hazırlanıyor.'); await xl.save({ filename: 'sap-yedek-' + bugun() + '.json', data: await yedekVeri() }); try { localStorage.setItem('pano-yedek', Date.now()); } catch (e) {} soyle('Yedek dosyası indirildi.'); agacCiz(); } catch (e) { soyle(e && e.code === 'declined' ? 'İndirme iptal edildi.' : 'Yedek alınamadı. Bağlantını kontrol edip tekrar dene.'); }
+}
+async function yedekYukle(f) {
+  if (!f) return; let v; try { v = JSON.parse(await f.text()); if (!['sap-takip-yedek', 'pano-tasarim-yedek'].includes(v.tur) || !Array.isArray(v.agac) || !Array.isArray(v.rez)) throw 0; } catch (e) { soyle('Bu dosya bu programın yedeği değil.'); return; } finally { $('yedekdosya').value = ''; }
+  const uy = (x) => x && /^[a-z0-9]{6,40}$/.test(x.id) && Array.isArray(x.kalem); let n = 0; for (const a of v.agac.filter(uy)) { const e = A[a.id]; if (e && !(a.tarih > e.tarih)) continue; A[a.id] = { ...a, parca: (e && e.parca) || 0 }; const ta = a.tarih; kaydetA(A[a.id], true); A[a.id].tarih = ta; n++; }
+  for (const x of v.rez.filter((q) => uy(q) && HAR[q.har])) { const e = Rz[x.id]; if (e && !(x.tarih > e.tarih)) continue; const t = !e && Object.values(Rz).some((q) => q.id !== x.id && rNo(q) === rNo(x)); Rz[x.id] = { ...x, sira: e ? e.sira : t ? Math.max(...Object.values(Rz).filter((q) => q.on === x.on).map((q) => q.sira)) + 1 : x.sira }; const ta = x.tarih; rKaydet(Rz[x.id], true); Rz[x.id].tarih = ta; n++; }
+  agacListe(); rezOzet(); agacCiz(); soyle(n ? n + ' kayıt yedekten geri yüklendi.' : 'Yedekteki kayıtların hepsi zaten burada, değişiklik yapılmadı.');
+}
+$('yedekdosya').onchange = (e) => yedekYukle(e.target.files[0]); self.yedekYukle = yedekYukle;
+dar.addEventListener('change', () => { if (!oku) agacCiz(); });
+
+sapBasla(); setTimeout(() => { const n = AL().length + rSirali().length, y = sonYedek(); if (n && Date.now() - y > 30 * 864e5 && !$('gmesaj').textContent) soyle(y ? 'Son yedek 30 günü geçti. ZYEDEK ekranından yedek al.' : 'Henüz yedek alınmadı. ZYEDEK ekranından yedek al.'); }, 2500); if (self.claude && claude.use) claude.use('downloads').then((d) => { xl = d; });
+}
+</script>
+</body>
+</html>

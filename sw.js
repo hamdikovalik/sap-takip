@@ -1,0 +1,9 @@
+// Program dosyalarını cihazda saklar. İnternet varken sitedeki dosyalarla karşılaştırır, değişmişse yenisini alır. Kayıtlara dokunmaz.
+const DEPO = 'sap-takip-dosya', DOSYA = ['index.html', 'sap.js', 'kopru.js', 'exceljs.min.js', 'xlsx.full.min.js', 'manifest.webmanifest', 'simge-180.png', 'simge-512.png'], BAK = ['index.html', 'sap.js', 'kopru.js', 'manifest.webmanifest'];
+const al = async (d) => { const r = await fetch(d + '?z=' + Date.now(), { cache: 'no-store' }); if (!r.ok || r.redirected) throw new Error(d); return r; };
+const hepsiniAl = async () => { const L = await Promise.all(DOSYA.map(async (d) => { const r = await al(d); return [d, new Response(await r.blob(), { headers: { 'Content-Type': r.headers.get('Content-Type') || '' } })]; })), c = await caches.open(DEPO); for (const [d, r] of L) await c.put(d, r); };
+let surer = null; const kontrol = () => surer || (surer = (async () => { const c = await caches.open(DEPO); for (const d of BAK) { const e = await c.match(d), y = await (await al(d)).text(); if (!e || await e.text() !== y) { await hepsiniAl(); return true; } } return false; })().finally(() => { surer = null; }));
+self.addEventListener('install', (e) => { e.waitUntil(hepsiniAl().then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('sap-takip-') && x !== DEPO).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
+self.addEventListener('message', (e) => { if (e.data !== 'kontrol' || !e.source) return; e.waitUntil(kontrol().then((v) => e.source.postMessage(v ? 'yeni' : 'ayni')).catch(() => {})); });
+self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; e.respondWith(caches.open(DEPO).then((c) => c.match(e.request.mode === 'navigate' ? 'index.html' : e.request, { ignoreSearch: true })).then((r) => r || fetch(e.request))); });
